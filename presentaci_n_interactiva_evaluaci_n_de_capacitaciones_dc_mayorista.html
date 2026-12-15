@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía para el Evaluador — Evaluación del Desempeño del Expositor | DC Mayorista</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dcBlue: '#009CE6',
+                        dcBlueDark: '#007BB8',
+                        dcRed: '#E30613',
+                        dcGray: '#A6A8AB',
+                        dcText: '#182230',
+                        dcMuted: '#526071',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lienzo base luminoso hielo-plata para maximizar el contraste Glassmorphism */
+        body {
+            background: linear-gradient(135deg, #EEF3F8 0%, #E2EBF3 50%, #EAF1F8 100%);
+            color: #182230;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Barra tricolor superior característica DC Mayorista */
+        .tricolor-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            z-index: 100;
+            display: flex;
+            width: 100%;
+        }
+        .tricolor-blue { background-color: #009CE6; width: 50%; }
+        .tricolor-red { background-color: #E30613; width: 25%; }
+        .tricolor-gray { background-color: #A6A8AB; width: 25%; }
+
+        /* Orbes flotantes animados para profundidad detrás del cristal */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(25px, -20px) scale(1.05); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-25px, 20px) scale(1.06); }
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(85px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-1 {
+            background: radial-gradient(circle, rgba(0, 156, 230, 0.42) 0%, rgba(0, 156, 230, 0) 70%);
+            width: 560px;
+            height: 560px;
+            top: -120px;
+            left: -80px;
+            animation: floatSlow 14s ease-in-out infinite;
+        }
+        .orb-2 {
+            background: radial-gradient(circle, rgba(227, 6, 19, 0.28) 0%, rgba(227, 6, 19, 0) 70%);
+            width: 520px;
+            height: 520px;
+            top: 22%;
+            right: -110px;
+            animation: floatReverse 16s ease-in-out infinite;
+        }
+        .orb-3 {
+            background: radial-gradient(circle, rgba(0, 156, 230, 0.36) 0%, rgba(166, 168, 171, 0.15) 55%, rgba(0, 156, 230, 0) 75%);
+            width: 600px;
+            height: 600px;
+            bottom: -140px;
+            left: 18%;
+            animation: floatSlow 18s ease-in-out infinite;
+        }
+
+        /* Sistema Deep Glassmorphism Multicapa */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.52);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 
+                0 12px 40px rgba(0, 156, 230, 0.08),
+                0 4px 14px rgba(24, 34, 48, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92),
+                inset 1px 0 0 rgba(255, 255, 255, 0.65);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        .glass-panel-hover:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.66);
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 
+                0 20px 45px rgba(0, 156, 230, 0.14),
+                0 6px 18px rgba(24, 34, 48, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Sub-paneles internos de cristal esmerilado */
+        .glass-subpanel {
+            background: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.68);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Header flotante Glassmorphism */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 
+                0 10px 32px rgba(24, 34, 48, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* Píldora de navegación activa con brillo cristalino */
+        .nav-pill-active {
+            background: linear-gradient(135deg, #009CE6 0%, #0082C4 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 14px rgba(0, 156, 230, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+        }
+
+        .nav-pill-inactive {
+            background: rgba(255, 255, 255, 0.35);
+            color: #334155;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            font-weight: 500;
+        }
+        .nav-pill-inactive:hover {
+            background: rgba(255, 255, 255, 0.72);
+            color: #182230;
+            border-color: rgba(0, 156, 230, 0.35);
+        }
+
+        /* Animación suave para segmentos de Barra Apilada Horizontal */
+        .bar-segment {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-dcBlue selection:text-white pb-20">
+
+    <!-- Barra Tricolor Superior DC Mayorista -->
+    <div class="tricolor-bar" aria-hidden="true">
+        <div class="tricolor-blue"></div>
+        <div class="tricolor-red"></div>
+        <div class="tricolor-gray"></div>
+    </div>
+
+    <!-- Orbes Ambientales Animados -->
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+    <!-- HEADER GLASSMORPHISM FLOTANTE -->
+    <header class="sticky top-3 z-50 px-3 sm:px-6 max-w-7xl mx-auto">
+        <div class="glass-header rounded-2xl px-4 sm:px-6 py-3">
+            <!-- Fila Superior: Marca y Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/60">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-dcText">
+                        DC Mayorista <span class="text-dcBlue">| Capacitación</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs sm:text-sm font-bold text-dcText leading-tight">Guía Oficial del Evaluador</p>
+                        <p class="text-[11px] font-semibold text-dcRed leading-tight">Desempeño del Expositor</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full glass-subpanel flex items-center justify-center text-base shadow-sm" title="Guía del Evaluador">
+                        🧭
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila Inferior: Navegación tipo Píldoras (Pills) -->
+            <nav class="flex items-center gap-2 pt-3 overflow-x-auto no-scrollbar" aria-label="Navegación principal">
+                <a href="#introduccion" onclick="setActiveNav(this)" class="nav-pill nav-pill-active px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <span>🧭</span> Introducción
+                </a>
+                <a href="#criterios" onclick="setActiveNav(this)" class="nav-pill nav-pill-inactive px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <span>📋</span> Criterios de Evaluación
+                </a>
+                <a href="#escala" onclick="setActiveNav(this)" class="nav-pill nav-pill-inactive px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <span>⚖️</span> Escala y Ponderación
+                </a>
+                <a href="#simulador" onclick="setActiveNav(this)" class="nav-pill nav-pill-inactive px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <span>🎛️</span> Simulador de Calificación
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-12">
+
+        <!-- 1. HERO / INTRODUCCIÓN PARA EL EVALUADOR -->
+        <section id="introduccion" class="scroll-mt-32 space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-subpanel text-xs font-bold text-dcText">
+                        <span class="w-2 h-2 rounded-full bg-dcBlue animate-pulse"></span>
+                        Manual de Observación y Calificación en Sesión
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-dcText tracking-tight leading-tight">
+                        🎯 Guía para el Evaluador de <span class="text-dcBlue">Capacitaciones</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-dcMuted leading-relaxed">
+                        Este instrumento te permite observar, registrar y calificar de forma objetiva el desempeño de cada expositor durante una sesión formativa. Está estructurado en <strong>12 reactivos clave</strong> (10 indicadores cuantificables con peso igual y 2 espacios cualitativos) que generan una calificación porcentual clara del <strong>0% al 100%</strong>.
+                    </p>
+                </div>
+
+                <!-- 3 Metric Pills Glassmorphism -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+                    <div class="glass-subpanel glass-panel-hover rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">
+                            📋
+                        </div>
+                        <div>
+                            <div class="text-lg sm:text-xl font-extrabold text-dcText">12 Preguntas en Total</div>
+                            <p class="text-xs font-medium text-dcMuted">10 Cuantificables de 5 pts + 2 Abiertas</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-subpanel glass-panel-hover rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-400/30 flex items-center justify-center text-2xl shrink-0">
+                            ⚖️
+                        </div>
+                        <div>
+                            <div class="text-lg sm:text-xl font-extrabold text-dcText">50 Puntos Máximos</div>
+                            <p class="text-xs font-medium text-dcMuted">10% peso igual por cada reactivo</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-subpanel glass-panel-hover rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-500/15 border border-slate-400/30 flex items-center justify-center text-2xl shrink-0">
+                            🎯
+                        </div>
+                        <div>
+                            <div class="text-lg sm:text-xl font-extrabold text-dcText">Escala 0% – 100%</div>
+                            <p class="text-xs font-medium text-dcMuted">Medición integral y objetiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buenas Prácticas del Evaluador -->
+                <div class="mt-8 pt-6 border-t border-white/60">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-dcBlue mb-3 flex items-center gap-1.5">
+                        <span>✨</span> Buenas Prácticas antes y durante la evaluación
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-subpanel rounded-2xl p-4 flex items-start gap-3">
+                            <span class="text-xl">👀</span>
+                            <div>
+                                <p class="text-xs font-bold text-dcText">Observa desde 10 min antes</p>
+                                <p class="text-[11px] text-dcMuted mt-0.5 leading-relaxed">Verifica puntualidad, preparación de sala y conexión multimedia antes de iniciar.</p>
+                            </div>
+                        </div>
+                        <div class="glass-subpanel rounded-2xl p-4 flex items-start gap-3">
+                            <span class="text-xl">📌</span>
+                            <div>
+                                <p class="text-xs font-bold text-dcText">Evalúa hechos observables</p>
+                                <p class="text-[11px] text-dcMuted mt-0.5 leading-relaxed">Asigna cada puntaje basándote en evidencias concretas de la sesión, evitando sesgos personales.</p>
+                            </div>
+                        </div>
+                        <div class="glass-subpanel rounded-2xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold text-dcText">Documenta retroalimentación útil</p>
+                                <p class="text-[11px] text-dcMuted mt-0.5 leading-relaxed">Usa los reactivos 11 y 12 para destacar fortalezas específicas y áreas de mejora accionables.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ESTRUCTURA Y CRITERIOS DE EVALUACIÓN (CATÁLOGO INTERACTIVO) -->
+        <section id="criterios" class="scroll-mt-32 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-dcText flex items-center gap-2">
+                        <span>📋</span> Estructura y Criterios de Evaluación
+                    </h2>
+                    <p class="text-xs sm:text-sm text-dcMuted mt-1">
+                        Explora cada uno de los 12 reactivos, qué debes observar en el instructor y cómo se puntúa su respuesta.
+                    </p>
+                </div>
+
+                <!-- Pestañas de Filtro Glassmorphism -->
+                <div class="flex flex-wrap items-center gap-2 glass-panel p-1.5 rounded-2xl">
+                    <button onclick="filterQuestions('all', this)" class="filter-btn nav-pill-active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                        🌐 Todas (12)
+                    </button>
+                    <button onclick="filterQuestions('logistica', this)" class="filter-btn nav-pill-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                        ⚙️ Bloque 1: Logística (2)
+                    </button>
+                    <button onclick="filterQuestions('pedagogia', this)" class="filter-btn nav-pill-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                        🎓 Bloque 2: Pedagogía (8)
+                    </button>
+                    <button onclick="filterQuestions('comentarios', this)" class="filter-btn nav-pill-inactive px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                        💬 Bloque 3: Comentarios (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Tarjetas Glassmorphism -->
+            <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Renderizado dinámico por JS -->
+            </div>
+        </section>
+
+        <!-- 3. REGLAS DE CALIFICACIÓN Y ESCALA -->
+        <section id="escala" class="scroll-mt-32 space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-dcText flex items-center gap-2">
+                    <span>⚖️</span> Escala de Calificación y Peso Único
+                </h2>
+                <p class="text-xs sm:text-sm text-dcMuted mt-1">
+                    Criterios estandarizados para asignar puntos del 1 al 5 bajo un sistema uniforme donde cada reactivo evaluable vale el 10%.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Rúbrica Visual 1 a 5 + Homologación Bloque 1 (7 columnas) -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-dcText flex items-center gap-2">
+                            <span>📏</span> Rúbrica de Desempeño (Escala 1 a 5 Puntos)
+                        </h3>
+                        <p class="text-xs text-dcMuted mt-1">
+                            Aplica directamente a los 8 reactivos pedagógicos (Bloque 2) y sirve de referencia para los niveles del Bloque 1.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="glass-subpanel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🟢</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-dcText">5 Puntos — Excelente</p>
+                                    <p class="text-[11px] text-dcMuted">Dominio ejemplar, ejecución impecable y alto impacto en la audiencia.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-dcBlue text-white font-extrabold text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center">5 pts</span>
+                        </div>
+
+                        <div class="glass-subpanel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🔵</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-dcText">4 Puntos — Sobresaliente</p>
+                                    <p class="text-[11px] text-dcMuted">Cumple consistentemente con el criterio con muy ligeras áreas de oportunidad.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-dcBlue border border-sky-400/40 font-extrabold text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center">4 pts</span>
+                        </div>
+
+                        <div class="glass-subpanel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🟡</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-dcText">3 Puntos — Aceptable / Regular</p>
+                                    <p class="text-[11px] text-dcMuted">Cumple de forma básica, pero requiere mayor preparación, claridad o dinamismo.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/40 font-extrabold text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center">3 pts</span>
+                        </div>
+
+                        <div class="glass-subpanel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🟠</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-dcText">2 Puntos — En desarrollo</p>
+                                    <p class="text-[11px] text-dcMuted">Desempeño inconsistente que dificulta la comprensión o el ritmo de la sesión.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-800 border border-orange-400/40 font-extrabold text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center">2 pts</span>
+                        </div>
+
+                        <div class="glass-subpanel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🔴</span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-dcText">1 Punto — Deficiente</p>
+                                    <p class="text-[11px] text-dcMuted">No cumple con el criterio esperado o presenta fallas críticas durante la exposición.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-dcRed text-white font-extrabold text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center">1 pt</span>
+                        </div>
+                    </div>
+
+                    <!-- Equivalencia del Bloque 1 -->
+                    <div class="glass-subpanel rounded-2xl p-4 border-l-4 border-l-dcRed">
+                        <p class="text-xs font-bold text-dcText flex items-center gap-1.5">
+                            <span>⚙️</span> Equivalencia numérica del Bloque 1 (Opción Múltiple)
+                        </p>
+                        <p class="text-[11px] text-dcMuted mt-1 leading-relaxed">
+                            Para integrar la logística en el porcentaje final, las respuestas de opción múltiple se homologan automáticamente: <strong>Óptimo = 5 pts</strong>, <strong>Incidencia parcial = 3 pts</strong> e <strong>Incidencia crítica = 1 pt</strong> (máximo 10 puntos entre ambos reactivos).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Modelo Único de Peso Igual (5 columnas) -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-dcText flex items-center gap-2">
+                                <span>🧮</span> Cálculo de Calificación Porcentual
+                            </h3>
+                            <p class="text-xs text-dcMuted mt-1">
+                                El instrumento opera bajo un <strong>modelo único de peso igual</strong> sobre una base máxima de <strong>50 puntos</strong>:
+                            </p>
+                        </div>
+
+                        <!-- Modelo Único 10% por reactivo -->
+                        <div class="glass-subpanel rounded-2xl p-5 space-y-3 border-t-2 border-t-dcBlue">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-dcBlue">Modelo Único de Peso Igual</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-dcBlue whitespace-nowrap">10% por reactivo</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-dcText">10 Reactivos Cuantificables × 5 pts = 50 pts (100%)</h4>
+                            <p class="text-xs text-dcMuted leading-relaxed">
+                                Cada una de las 10 preguntas evaluables (2 del Bloque 1 y 8 del Bloque 2) tiene exactamente el mismo valor dentro de la nota final.
+                            </p>
+                            <div class="pt-2 border-t border-white/60 space-y-2 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-dcText">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-dcRed inline-block"></span> Bloque 1: Logística (2 reactivos)
+                                    </span>
+                                    <span class="font-bold text-dcText">Máx. 10 pts (20%)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 font-semibold text-dcText">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-dcBlue inline-block"></span> Bloque 2: Pedagogía (8 reactivos)
+                                    </span>
+                                    <span class="font-bold text-dcText">Máx. 40 pts (80%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Umbrales de interpretación -->
+                        <div class="glass-subpanel rounded-2xl p-4 space-y-2">
+                            <p class="text-xs font-bold text-dcText">🎯 Rangos de Interpretación</p>
+                            <div class="space-y-1.5 text-[11px]">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-dcBlue font-bold">85% – 100%</span>
+                                    <span class="text-dcMuted">Desempeño Sobresaliente</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-amber-700 font-bold">70% – 84%</span>
+                                    <span class="text-dcMuted">Desempeño Aceptable / Con Áreas de Mejora</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-dcRed font-bold">Menos de 70%</span>
+                                    <span class="text-dcMuted">Desempeño Crítico / Requiere Seguimiento</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-subpanel rounded-2xl p-4 flex items-center gap-3">
+                        <span class="text-2xl">📝</span>
+                        <p class="text-[11px] text-dcMuted leading-relaxed">
+                            <strong>Nota sobre los Reactivos 11 y 12:</strong> Los comentarios de fortalezas y áreas de mejora son cualitativos y no alteran el cálculo porcentual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SIMULADOR INTERACTIVO DE EVALUACIÓN -->
+        <section id="simulador" class="scroll-mt-32 space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8">
+                <!-- Cabecera del Simulador -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/65">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-dcBlue uppercase tracking-wider mb-1">
+                            <span>🎛️</span> Consola de Evaluación en Tiempo Real
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-dcText">
+                            Simulador Interactivo de Calificación
+                        </h2>
+                        <p class="text-xs sm:text-sm text-dcMuted mt-1">
+                            El formulario inicia en blanco. Selecciona las respuestas de la sesión para calcular el porcentaje y generar el diagnóstico narrativo.
+                        </p>
+                    </div>
+
+                    <!-- Badge de Modelo Único -->
+                    <div class="glass-subpanel rounded-2xl px-4 py-2.5 flex items-center gap-2.5 self-start lg:self-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-dcBlue"></span>
+                        <span class="text-xs font-bold text-dcText">Peso Igual: 10% por reactivo (Máx. 50 pts)</span>
+                    </div>
+                </div>
+
+                <!-- Cuerpo del Simulador -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+                    
+                    <!-- Columna Izquierda: Controles Interactivos (7 columnas) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Controles Rápidos y Reinicio -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold text-dcMuted mr-1">🎯 Acciones rápidas:</span>
+                            <button type="button" onclick="applyPreset('blank')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold glass-subpanel hover:bg-slate-700 hover:text-white transition-all">
+                                🧹 Limpiar / En Blanco
+                            </button>
+                            <button type="button" onclick="applyPreset('ejemplar')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold glass-subpanel hover:bg-dcBlue hover:text-white transition-all">
+                                🌟 Sesión Sobresaliente
+                            </button>
+                            <button type="button" onclick="applyPreset('fallaTecnica')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold glass-subpanel hover:bg-amber-500 hover:text-white transition-all">
+                                ⚠️ Con Áreas de Mejora
+                            </button>
+                        </div>
+
+                        <!-- Bloque 1: Radio Pills interactivos -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-dcRed flex items-center gap-1.5">
+                                <span>⚙️</span> Bloque 1: Logística y Puntualidad (5, 3 o 1 pt)
+                            </h3>
+                            <div id="sim-bloque-1" class="grid grid-cols-1 gap-3.5">
+                                <!-- Renderizado dinámico -->
+                            </div>
+                        </div>
+
+                        <!-- Bloque 2: Botones de Escala 1-5 -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-dcBlue flex items-center gap-1.5">
+                                <span>🎓</span> Bloque 2: Desempeño Pedagógico (Escala 1 a 5)
+                            </h3>
+                            <div id="sim-bloque-2" class="grid grid-cols-1 gap-3.5">
+                                <!-- Renderizado dinámico -->
+                            </div>
+                        </div>
+
+                        <!-- Bloque 3: Preguntas Abiertas 11 y 12 -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                                <span>💬</span> Bloque 3: Comentarios y Retroalimentación (Opcionales)
+                            </h3>
+                            <div class="grid grid-cols-1 gap-3.5">
+                                <div class="glass-subpanel rounded-2xl p-4 space-y-2">
+                                    <div>
+                                        <p class="text-xs sm:text-sm font-bold text-dcText">🌟 11. Puntos positivos (Fortalezas)</p>
+                                        <p class="text-xs text-dcMuted mt-0.5">¿Qué características o acciones del expositor contribuyeron al éxito de la sesión?</p>
+                                    </div>
+                                    <textarea id="comment-positive" oninput="calculateResults()" rows="2" placeholder="Escribe aquí las fortalezas observadas (opcional)..." class="w-full rounded-xl bg-white/60 border border-white/80 px-3 py-2 text-xs text-dcText placeholder:text-dcMuted/70 focus:outline-none focus:ring-2 focus:ring-dcBlue/50"></textarea>
+                                </div>
+
+                                <div class="glass-subpanel rounded-2xl p-4 space-y-2">
+                                    <div>
+                                        <p class="text-xs sm:text-sm font-bold text-dcText">🔧 12. Puntos negativos (Áreas de mejora)</p>
+                                        <p class="text-xs text-dcMuted mt-0.5">¿En qué áreas consideras que el instructor podría mejorar para brindar una mejor experiencia?</p>
+                                    </div>
+                                    <textarea id="comment-negative" oninput="calculateResults()" rows="2" placeholder="Escribe aquí las áreas de oportunidad detectadas (opcional)..." class="w-full rounded-xl bg-white/60 border border-white/80 px-3 py-2 text-xs text-dcText placeholder:text-dcMuted/70 focus:outline-none focus:ring-2 focus:ring-dcRed/40"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Panel de Resultados con Barra Apilada Horizontal y Diagnóstico Narrativo (5 columnas) -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-subpanel rounded-3xl p-6 sticky top-28 flex flex-col space-y-5 border border-white/85 shadow-lg">
+                            <!-- Encabezado de Resultado -->
+                            <div class="w-full flex items-center justify-between">
+                                <span class="text-xs font-bold text-dcMuted">Resultado de Evaluación</span>
+                                <span id="answered-counter" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-500/15 text-dcText border border-white/70">
+                                    0 / 10 reactivos evaluados
+                                </span>
+                            </div>
+
+                            <!-- Indicador Numérico Principal -->
+                            <div class="flex items-baseline justify-between pt-1">
+                                <div>
+                                    <span id="final-percentage" class="text-4xl sm:text-5xl font-extrabold text-dcText tracking-tight">0%</span>
+                                    <span class="text-xs font-semibold text-dcMuted ml-1.5">Calificación global</span>
+                                </div>
+                                <span id="final-points" class="text-xs sm:text-sm font-extrabold text-dcBlue bg-sky-500/10 px-3 py-1 rounded-full border border-sky-400/25">
+                                    0 / 50 pts
+                                </span>
+                            </div>
+
+                            <!-- Barra Apilada Horizontal al 100% (Tricolor: Azul Pedagogía, Rojo Logística, Gris Restante) -->
+                            <div class="space-y-2.5">
+                                <div class="w-full h-6 rounded-full bg-[#A6A8AB]/35 p-1 border border-white/80 shadow-inner flex items-center overflow-hidden" role="img" aria-label="Barra apilada horizontal de calificación">
+                                    <div class="w-full h-full rounded-full overflow-hidden flex bg-[#A6A8AB]/45">
+                                        <!-- Segmento 1: Azul (#009CE6) Pedagogía -->
+                                        <div id="bar-blue" class="h-full bg-[#009CE6] transition-all duration-500 ease-out" style="width: 0%;" title="Desempeño Pedagógico"></div>
+                                        <!-- Segmento 2: Rojo (#E30613) Logística -->
+                                        <div id="bar-red" class="h-full bg-[#E30613] transition-all duration-500 ease-out" style="width: 0%;" title="Logística y Puntualidad"></div>
+                                        <!-- Segmento 3: Gris (#A6A8AB) Restante / Sin evaluar -->
+                                        <div id="bar-gray" class="h-full bg-[#A6A8AB] transition-all duration-500 ease-out" style="width: 100%;" title="Margen restante"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Leyenda Compacta Tricolor -->
+                                <div class="grid grid-cols-3 gap-2 pt-1">
+                                    <div class="glass-subpanel rounded-xl p-2 text-left">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-dcMuted">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#009CE6] shrink-0"></span>
+                                            <span>Pedagogía</span>
+                                        </div>
+                                        <p id="legend-pedagogia" class="text-xs font-extrabold text-dcText mt-0.5">0% <span class="font-medium text-[10px] text-dcMuted">(0/40)</span></p>
+                                    </div>
+                                    <div class="glass-subpanel rounded-xl p-2 text-left">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-dcMuted">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#E30613] shrink-0"></span>
+                                            <span>Logística</span>
+                                        </div>
+                                        <p id="legend-logistica" class="text-xs font-extrabold text-dcText mt-0.5">0% <span class="font-medium text-[10px] text-dcMuted">(0/10)</span></p>
+                                    </div>
+                                    <div class="glass-subpanel rounded-xl p-2 text-left">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-dcMuted">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#A6A8AB] shrink-0"></span>
+                                            <span>Restante</span>
+                                        </div>
+                                        <p id="legend-restante" class="text-xs font-extrabold text-dcMuted mt-0.5">100% <span class="font-medium text-[10px]">(50 pts)</span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Insignia Cualitativa de Desempeño -->
+                            <div id="result-badge" class="w-full py-3 px-4 rounded-2xl bg-slate-500/15 border border-slate-400/35 text-dcText font-bold text-sm flex items-center justify-center gap-2 text-center">
+                                <span>⏳</span> Evaluación en Blanco (Pendiente)
+                            </div>
+
+                            <!-- Diagnóstico Detallado en Párrafo Natural (Sin bullets) -->
+                            <div class="w-full glass-subpanel rounded-2xl p-4 sm:p-5 text-left space-y-2 border border-white/85">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-dcBlue flex items-center gap-1.5">
+                                        <span>📝</span> Síntesis Ejecutiva del Desempeño
+                                    </span>
+                                </div>
+                                <p id="result-narrative" class="text-xs sm:text-[13px] text-dcText/90 leading-relaxed font-normal">
+                                    Aún no se han seleccionado calificaciones en el formulario. A medida que evalúes los reactivos de logística y desempeño pedagógico, este espacio redactará automáticamente un análisis detallado sobre los puntos fuertes del expositor y los aspectos específicos que requiere fortalecer.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 text-center">
+        <div class="glass-panel rounded-2xl py-4 px-6 inline-flex flex-wrap items-center justify-center gap-2 text-xs text-dcMuted">
+            <span class="font-bold text-dcText">DC Mayorista | Capacitación</span>
+            <span>•</span>
+            <span>Guía Oficial para el Evaluador</span>
+            <span>•</span>
+            <span>Instrumento de 12 Reactivos ✨</span>
+        </div>
+    </footer>
+
+    <!-- LÓGICA INTERACTIVA JAVASCRIPT -->
+    <script>
+        // Catálogo completo de los 12 reactivos con guía de observación ("congruencia" actualizada)
+        const questionsData = [
+            {
+                id: 1,
+                emoji: "⏰",
+                block: "logistica",
+                blockLabel: "Bloque 1: Logística",
+                title: "Puntualidad (Inicio y cierre)",
+                shortName: "la puntualidad de inicio y cierre de la sesión",
+                question: "El expositor llegó y finalizó la sesión...",
+                observationTip: "Registra la hora exacta de inicio y término respecto al horario programado en agenda.",
+                options: [
+                    { label: "En tiempo y forma", pts: 5, badge: "5 pts" },
+                    { label: "Llegó tarde o se extendió del horario", pts: 3, badge: "3 pts" },
+                    { label: "Llegó tarde y se extendió del horario", pts: 1, badge: "1 pt" }
+                ]
+            },
+            {
+                id: 2,
+                emoji: "🖥️",
+                block: "logistica",
+                blockLabel: "Bloque 1: Logística",
+                title: "Conexión y equipo multimedia",
+                shortName: "la conexión y manejo del equipo multimedia",
+                question: "Respecto al equipo multimedia y preparación técnica, el expositor...",
+                observationTip: "Observa si probó audio, video y proyección con anticipación sin retrasar al grupo.",
+                options: [
+                    { label: "Logró conectarse sin problemas", pts: 5, badge: "5 pts" },
+                    { label: "Logró conectarse con dificultades", pts: 3, badge: "3 pts" },
+                    { label: "No logró conectarse al equipo", pts: 1, badge: "1 pt" }
+                ]
+            },
+            {
+                id: 3,
+                emoji: "🧠",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Dominio del tema",
+                shortName: "el dominio técnico sobre el contenido impartido",
+                question: "¿Cómo evaluarías el dominio del ponente sobre el contenido impartido?",
+                observationTip: "Evalúa seguridad al exponer, precisión conceptual y solvencia ante preguntas técnicas.",
+                scaleLabels: "1 = Deficiente • 5 = Excelente"
+            },
+            {
+                id: 4,
+                emoji: "🗣️",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Claridad y estructura del mensaje",
+                shortName: "la claridad, accesibilidad y organización lógica del mensaje",
+                question: "¿Qué tan claro, accesible y bien organizado fue el mensaje del expositor?",
+                observationTip: "Verifica que exista secuencia lógica (introducción, desarrollo, cierre) y lenguaje comprensible.",
+                scaleLabels: "1 = Confuso • 5 = Totalmente claro"
+            },
+            {
+                id: 5,
+                emoji: "💡",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Uso de ejemplos prácticos",
+                shortName: "el uso de ejemplos concretos y relevantes",
+                question: "¿En qué medida utilizó ejemplos concretos y relevantes para facilitar la comprensión?",
+                observationTip: "Identifica si traduce conceptos teóricos en casos reales cercanos al día a día del equipo.",
+                scaleLabels: "1 = Nunca • 5 = Siempre y muy útiles"
+            },
+            {
+                id: 6,
+                emoji: "🎨",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Dinamismo y estilos de aprendizaje",
+                shortName: "el dinamismo y la integración de distintos estilos de aprendizaje",
+                question: "¿Qué tan efectivo fue combinando recursos visuales, auditivos, kinestésicos y de lectura/escritura?",
+                observationTip: "Observa variedad metodológica: ejercicios prácticos, apoyo visual, diálogo y toma de notas.",
+                scaleLabels: "1 = Monótono • 5 = Muy dinámico"
+            },
+            {
+                id: 7,
+                emoji: "🤝",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Interacción y adaptación al grupo",
+                shortName: "el fomento a la participación y adaptación al ritmo del grupo",
+                question: "¿En qué medida fomentó la participación activa y adaptó su ritmo según las reacciones del público?",
+                observationTip: "Fíjate si realiza preguntas detonadoras, lee el lenguaje no verbal y ajusta la explicación.",
+                scaleLabels: "1 = Nula interacción • 5 = Excelente conexión"
+            },
+            {
+                id: 8,
+                emoji: "🖼️",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Calidad y congruencia de recursos visuales",
+                shortName: "la calidad visual y congruencia del material de apoyo",
+                question: "¿Cómo calificarías la calidad visual de su material de apoyo y su congruencia para reforzar el mensaje sin distraer?",
+                observationTip: "Revisa legibilidad, diseño limpio, buena ortografía y que las láminas complementen sin saturar.",
+                scaleLabels: "1 = Deficiente • 5 = Alta calidad visual"
+            },
+            {
+                id: 9,
+                emoji: "✅",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Cierre efectivo y resolución de dudas",
+                shortName: "la recapitulación de puntos clave y resolución de dudas al cierre",
+                question: "¿Qué tan efectiva fue la recapitulación de los puntos clave y la aclaración de dudas antes de finalizar?",
+                observationTip: "Comprueba si destina tiempo para resolver inquietudes y sintetiza las ideas principales al cierre.",
+                scaleLabels: "1 = Sin cierre • 5 = Cierre impecable"
+            },
+            {
+                id: 10,
+                emoji: "🚀",
+                block: "pedagogia",
+                blockLabel: "Bloque 2: Pedagogía",
+                title: "Transferencia e impacto en la operación",
+                shortName: "la motivación y transferencia práctica hacia la operación diaria",
+                question: "¿En qué medida el instructor motivó al grupo y reforzó la aplicación práctica en la operación diaria?",
+                observationTip: "Evalúa si conecta lo aprendido con resultados tangibles y motiva a ponerlo en práctica.",
+                scaleLabels: "1 = Sin aplicación • 5 = Altamente aplicable"
+            },
+            {
+                id: 11,
+                emoji: "🌟",
+                block: "comentarios",
+                blockLabel: "Bloque 3: Comentarios",
+                title: "Puntos positivos (Fortalezas)",
+                question: "¿Qué características o acciones del expositor contribuyeron al éxito de la sesión?",
+                observationTip: "Registra las fortalezas destacadas del ponente para reconocer su desempeño.",
+                scaleLabels: "Texto abierto · Opcional (No afecta el %)"
+            },
+            {
+                id: 12,
+                emoji: "🔧",
+                block: "comentarios",
+                blockLabel: "Bloque 3: Comentarios",
+                title: "Puntos negativos (Áreas de mejora)",
+                question: "¿En qué áreas consideras que el instructor podría mejorar para brindar una mejor experiencia?",
+                observationTip: "Documenta observaciones constructivas y accionables para el seguimiento del instructor.",
+                scaleLabels: "Texto abierto · Opcional (No afecta el %)"
+            }
+        ];
+
+        // Estado inicial del simulador: POR DEFAULT EN BLANCO (null)
+        let simScores = {
+            1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null, 9: null, 10: null
+        };
+
+        // Renderizar tarjetas de criterios
+        function renderQuestions(filter = 'all') {
+            const grid = document.getElementById('questions-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? questionsData 
+                : questionsData.filter(q => q.block === filter);
+
+            filtered.forEach(q => {
+                const badgeColor = q.block === 'logistica' 
+                    ? 'bg-red-500/15 text-dcRed border-red-400/30' 
+                    : q.block === 'pedagogia' 
+                        ? 'bg-sky-500/15 text-dcBlue border-sky-400/30' 
+                        : 'bg-slate-500/15 text-slate-700 border-slate-400/30';
+
+                let scaleHTML = '';
+                if (q.options) {
+                    scaleHTML = `<div class="space-y-2 mt-3">
+                        ${q.options.map(opt => `
+                            <div class="flex items-center justify-between gap-3 text-xs glass-subpanel px-3 py-2 rounded-xl">
+                                <span class="text-dcText font-medium leading-snug">${opt.label}</span>
+                                <span class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 text-dcBlue border border-sky-400/30 shadow-sm text-[11px] font-extrabold">${opt.badge}</span>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                } else if (q.block === 'pedagogia') {
+                    scaleHTML = `<div class="mt-3 pt-2.5 border-t border-white/60 flex items-center justify-between text-xs">
+                        <span class="font-bold text-dcBlue">Escala lineal 1 a 5</span>
+                        <span class="text-dcMuted">${q.scaleLabels}</span>
+                    </div>`;
+                } else {
+                    scaleHTML = `<div class="mt-3 pt-2.5 border-t border-white/60 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-700">Texto abierto</span>
+                        <span class="text-dcMuted">${q.scaleLabels}</span>
+                    </div>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'glass-panel glass-panel-hover rounded-2xl p-5 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full border ${badgeColor}">
+                                <span>Reactivo ${q.id}</span> • ${q.blockLabel}
+                            </span>
+                            <span class="text-2xl">${q.emoji}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-dcText leading-snug">${q.title}</h3>
+                        <p class="text-xs text-dcMuted mt-1.5 leading-relaxed">${q.question}</p>
+                        ${scaleHTML}
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/60 flex items-start gap-2 text-[11px] text-dcText/85">
+                        <span class="shrink-0">💡</span>
+                        <span><strong>Qué observar:</strong> ${q.observationTip}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtro de pestañas
+        function filterQuestions(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('nav-pill-active');
+                btn.classList.add('nav-pill-inactive');
+            });
+            btnElement.classList.remove('nav-pill-inactive');
+            btnElement.classList.add('nav-pill-active');
+            renderQuestions(category);
+        }
+
+        // Navegación superior activa
+        function setActiveNav(el) {
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('nav-pill-active');
+                pill.classList.add('nav-pill-inactive');
+            });
+            el.classList.remove('nav-pill-inactive');
+            el.classList.add('nav-pill-active');
+        }
+
+        // Renderizar controles interactivos del simulador (soporta estado en blanco null)
+        function renderSimulatorControls() {
+            const b1Container = document.getElementById('sim-bloque-1');
+            const b2Container = document.getElementById('sim-bloque-2');
+            b1Container.innerHTML = '';
+            b2Container.innerHTML = '';
+
+            // Bloque 1: Radio Pills interactivos
+            questionsData.filter(q => q.block === 'logistica').forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'glass-subpanel rounded-2xl p-4 space-y-3';
+                const currentVal = simScores[q.id];
+                
+                const pillsHTML = q.options.map(opt => {
+                    const isSelected = currentVal === opt.pts;
+                    const pillStyle = isSelected
+                        ? 'bg-dcBlue text-white font-bold border-white/60 shadow-sm'
+                        : 'bg-white/45 text-dcText hover:bg-white/75 font-medium border-white/70';
+                    const badgeStyle = isSelected
+                        ? 'bg-white/25 text-white border border-white/40'
+                        : 'bg-sky-500/15 text-dcBlue border border-sky-400/30';
+
+                    return `
+                        <button type="button" onclick="updateSimScore(${q.id}, ${opt.pts})" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs border transition-all flex items-center justify-between gap-2.5 ${pillStyle}">
+                            <span class="leading-snug">${opt.label}</span>
+                            <span class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold shadow-sm ${badgeStyle}">
+                                ${opt.badge}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                const scoreTag = currentVal !== null
+                    ? `<span class="text-xs font-extrabold text-dcRed whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-400/25">${currentVal} / 5 pts</span>`
+                    : `<span class="text-[11px] font-semibold text-dcMuted whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-white/50 border border-white/70">Sin evaluar</span>`;
+
+                div.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-dcText">${q.emoji} ${q.id}. ${q.title}</p>
+                            <p class="text-xs text-dcMuted mt-0.5 leading-relaxed">${q.question}</p>
+                        </div>
+                        ${scoreTag}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                        ${pillsHTML}
+                    </div>
+                `;
+                b1Container.appendChild(div);
+            });
+
+            // Bloque 2: Botones de escala 1 a 5
+            questionsData.filter(q => q.block === 'pedagogia').forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'glass-subpanel rounded-2xl p-4 space-y-3';
+                const currentVal = simScores[q.id];
+                
+                let buttonsHTML = '';
+                for (let val = 1; val <= 5; val++) {
+                    const isSelected = currentVal === val;
+                    const activeClass = isSelected 
+                        ? 'bg-dcBlue text-white font-extrabold shadow-sm border-white/60' 
+                        : 'bg-white/45 text-dcText hover:bg-white/80 font-semibold border-white/70';
+                    buttonsHTML += `
+                        <button type="button" onclick="updateSimScore(${q.id}, ${val})" class="flex-1 py-2 rounded-xl text-xs border transition-all ${activeClass}">
+                            ${val}
+                        </button>
+                    `;
+                }
+
+                const scoreTag = currentVal !== null
+                    ? `<span class="text-xs font-extrabold text-dcBlue whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25">${currentVal} / 5</span>`
+                    : `<span class="text-[11px] font-semibold text-dcMuted whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-white/50 border border-white/70">Sin evaluar</span>`;
+
+                div.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-dcText">${q.emoji} ${q.id}. ${q.title}</p>
+                            <p class="text-xs text-dcMuted mt-0.5 leading-relaxed">${q.question}</p>
+                        </div>
+                        ${scoreTag}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${buttonsHTML}
+                    </div>
+                `;
+                b2Container.appendChild(div);
+            });
+        }
+
+        // Permite seleccionar o deseleccionar si vuelve a dar clic en la misma opción
+        function updateSimScore(id, value) {
+            const parsed = parseInt(value, 10);
+            simScores[id] = (simScores[id] === parsed) ? null : parsed;
+            renderSimulatorControls();
+            calculateResults();
+        }
+
+        // Escenarios predefinidos y limpieza en blanco
+        function applyPreset(type) {
+            const posInput = document.getElementById('comment-positive');
+            const negInput = document.getElementById('comment-negative');
+
+            if (type === 'blank') {
+                simScores = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null, 9: null, 10: null };
+                if (posInput) posInput.value = '';
+                if (negInput) negInput.value = '';
+            } else if (type === 'ejemplar') {
+                simScores = { 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5, 9: 5, 10: 5 };
+                if (posInput) posInput.value = 'Excelente manejo del grupo, seguridad técnica y ejemplos reales aplicados a la operación.';
+                if (negInput) negInput.value = '';
+            } else if (type === 'fallaTecnica') {
+                simScores = { 1: 3, 2: 1, 3: 5, 4: 5, 5: 4, 6: 3, 7: 5, 8: 4, 9: 3, 10: 5 };
+                if (posInput) posInput.value = 'Gran dominio técnico y capacidad para mantener la atención del equipo.';
+                if (negInput) negInput.value = 'Verificar la conexión del equipo multimedia con anticipación para evitar retrasos al inicio.';
+            }
+            renderSimulatorControls();
+            calculateResults();
+        }
+
+        // Utilidad para unir listas en español natural ("A, B y C")
+        function formatNaturalList(items) {
+            if (items.length === 0) return '';
+            if (items.length === 1) return items[0];
+            if (items.length === 2) return `${items[0]} y ${items[1]}`;
+            return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
+        }
+
+        // Construcción del párrafo narrativo natural sin viñetas basado en las selecciones
+        function buildNarrativeFeedback(answeredCount, finalPct, strengths, improvements, posNote, negNote) {
+            if (answeredCount === 0 && !posNote && !negNote) {
+                return 'Aún no se han seleccionado calificaciones en el formulario. A medida que evalúes los reactivos de logística y desempeño pedagógico, este espacio redactará automáticamente un análisis detallado sobre los puntos fuertes del expositor y los aspectos específicos que requiere fortalecer.';
+            }
+
+            let paragraphs = [];
+
+            if (answeredCount > 0) {
+                const progressIntro = answeredCount < 10
+                    ? `Con base en los ${answeredCount} de 10 reactivos evaluados hasta el momento, el expositor registra un aprovechamiento global del ${finalPct}%.`
+                    : `Al concluir la evaluación integral de los 10 criterios operativos y pedagógicos, el expositor obtiene una calificación global del ${finalPct}%.`;
+
+                let strengthsText = '';
+                if (strengths.length > 0) {
+                    strengthsText = ` Entre sus principales fortalezas destacan ${formatNaturalList(strengths)}, aspectos que demostraron solidez y aportaron valor directo al aprendizaje de los participantes.`;
+                } else {
+                    strengthsText = ` Durante la sesión no se registraron indicadores en nivel sobresaliente, por lo que será clave reforzar la preparación integral de su exposición.`;
+                }
+
+                let improvementsText = '';
+                if (improvements.length > 0) {
+                    improvementsText = ` Por otro lado, se identifican áreas específicas de mejora en ${formatNaturalList(improvements)}, dimensiones que conviene atender para elevar el impacto y la fluidez de futuras capacitaciones.`;
+                } else if (answeredCount === 10) {
+                    improvementsText = ` No se detectaron áreas críticas de mejora en ninguno de los criterios observados, manteniendo un estándar consistente de principio a fin.`;
+                }
+
+                paragraphs.push(progressIntro + strengthsText + improvementsText);
+            }
+
+            // Integrar comentarios abiertos de forma natural si el evaluador escribió algo
+            if (posNote || negNote) {
+                let notesSentence = '';
+                if (posNote && negNote) {
+                    notesSentence = `Adicionalmente, el evaluador destaca como observación positiva que "${posNote.replace(/\.+$/, '')}", mientras que señala como oportunidad puntual "${negNote.replace(/\.+$/, '')}".`;
+                } else if (posNote) {
+                    notesSentence = `Adicionalmente, en las observaciones cualitativas se resalta positivamente que "${posNote.replace(/\.+$/, '')}".`;
+                } else if (negNote) {
+                    notesSentence = `Adicionalmente, se sugiere dar seguimiento puntual a la observación registrada: "${negNote.replace(/\.+$/, '')}".`;
+                }
+                paragraphs.push(notesSentence);
+            }
+
+            return paragraphs.join(' ');
+        }
+
+        // Cálculo en vivo (Peso Igual 10% c/u) y actualización de Barra Apilada Horizontal Tricolor
+        function calculateResults() {
+            let answeredCount = 0;
+            let sumB1 = 0;
+            let sumB2 = 0;
+            const strengths = [];
+            const improvements = [];
+
+            questionsData.forEach(q => {
+                if (q.block === 'logistica' || q.block === 'pedagogia') {
+                    const val = simScores[q.id];
+                    if (val !== null) {
+                        answeredCount++;
+                        if (q.block === 'logistica') sumB1 += val;
+                        if (q.block === 'pedagogia') sumB2 += val;
+
+                        if (val >= 4) {
+                            strengths.push(q.shortName);
+                        } else {
+                            improvements.push(q.shortName);
+                        }
+                    }
+                }
+            });
+
+            const totalPts = sumB1 + sumB2; // Máx 50 pts (100%)
+            const remainingPts = 50 - totalPts;
+
+            // Porcentajes exactos sobre la base de 50 puntos (cada pregunta = 10%)
+            const pctPedagogiaTotal = (sumB2 / 50) * 100; // Tramo azul (0% a 80%)
+            const pctLogisticaTotal = (sumB1 / 50) * 100; // Tramo rojo (0% a 20%)
+            const pctRestanteTotal = Math.max(0, 100 - (pctPedagogiaTotal + pctLogisticaTotal)); // Tramo gris
+            const finalPct = Math.round((totalPts / 50) * 100);
+
+            // Actualizar contadores y métricas principales
+            document.getElementById('answered-counter').textContent = `${answeredCount} / 10 reactivos evaluados`;
+            document.getElementById('final-percentage').textContent = `${finalPct}%`;
+            document.getElementById('final-points').textContent = `${totalPts} / 50 pts`;
+
+            // Actualizar anchos de la Barra Apilada Horizontal al 100%
+            document.getElementById('bar-blue').style.width = `${pctPedagogiaTotal}%`;
+            document.getElementById('bar-red').style.width = `${pctLogisticaTotal}%`;
+            document.getElementById('bar-gray').style.width = `${pctRestanteTotal}%`;
+
+            // Actualizar leyenda tricolor compacta
+            document.getElementById('legend-pedagogia').innerHTML = `${Math.round(pctPedagogiaTotal)}% <span class="font-medium text-[10px] text-dcMuted">(${sumB2}/40)</span>`;
+            document.getElementById('legend-logistica').innerHTML = `${Math.round(pctLogisticaTotal)}% <span class="font-medium text-[10px] text-dcMuted">(${sumB1}/10)</span>`;
+            document.getElementById('legend-restante').innerHTML = `${Math.round(pctRestanteTotal)}% <span class="font-medium text-[10px]">(${remainingPts} pts)</span>`;
+
+            // Actualizar insignia de desempeño
+            const badge = document.getElementById('result-badge');
+            if (answeredCount === 0) {
+                badge.className = 'w-full py-3 px-4 rounded-2xl bg-slate-500/15 border border-slate-400/35 text-dcText font-bold text-sm flex items-center justify-center gap-2 text-center';
+                badge.innerHTML = '<span>⏳</span> Evaluación en Blanco (Pendiente)';
+            } else if (finalPct >= 85) {
+                badge.className = 'w-full py-3 px-4 rounded-2xl bg-sky-500/15 border border-sky-400/40 text-dcBlue font-bold text-sm flex items-center justify-center gap-2 text-center';
+                badge.innerHTML = '<span>🏆</span> Desempeño Sobresaliente';
+            } else if (finalPct >= 70) {
+                badge.className = 'w-full py-3 px-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-800 font-bold text-sm flex items-center justify-center gap-2 text-center';
+                badge.innerHTML = '<span>⚠️</span> Desempeño Aceptable / Con Áreas de Mejora';
+            } else {
+                badge.className = 'w-full py-3 px-4 rounded-2xl bg-red-500/15 border border-red-400/40 text-dcRed font-bold text-sm flex items-center justify-center gap-2 text-center';
+                badge.innerHTML = '<span>🚨</span> Desempeño Crítico / Requiere Seguimiento';
+            }
+
+            // Generar y mostrar el párrafo narrativo detallado
+            const posNote = (document.getElementById('comment-positive')?.value || '').trim();
+            const negNote = (document.getElementById('comment-negative')?.value || '').trim();
+            document.getElementById('result-narrative').textContent = buildNarrativeFeedback(
+                answeredCount,
+                finalPct,
+                strengths,
+                improvements,
+                posNote,
+                negNote
+            );
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestions('all');
+            renderSimulatorControls();
+            calculateResults();
+        });
+    </script>
+</body>
+</html>
